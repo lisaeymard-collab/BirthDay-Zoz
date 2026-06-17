@@ -1,0 +1,226 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{min-height:100vh;background:#fef0f5;font-family:'Nunito',sans-serif;overflow-x:hidden;image-rendering:pixelated;}
+.page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;position:relative;}
+.page.hidden{display:none!important;}
+.stars-bg{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;overflow:hidden;}
+.star{position:absolute;width:6px;height:6px;background:#ffb7d5;animation:twinkle 2s ease-in-out infinite;}
+.star:nth-child(2n){background:#b5d4f4;animation-delay:.7s;}
+.star:nth-child(3n){background:#c0dd97;animation-delay:1.3s;width:4px;height:4px;}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(1);}50%{opacity:1;transform:scale(1.4);}}
+.p1-wrap{position:relative;z-index:1;text-align:center;}
+.p1-age{font-family:'Press Start 2P',monospace;font-size:3.2rem;color:#d4537e;display:block;margin-bottom:.6rem;text-shadow:4px 4px 0 #f4c0d1;animation:bounce 1s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.p1-title{font-family:'Press Start 2P',monospace;font-size:.85rem;color:#993556;line-height:2;margin-bottom:1.8rem;letter-spacing:.04em;}
+.pixel-btn{font-family:'Press Start 2P',monospace;font-size:.65rem;color:#fff;background:#d4537e;border:none;padding:.9rem 1.8rem;cursor:pointer;box-shadow:4px 4px 0 #993556;transition:all .1s;letter-spacing:.05em;}
+.pixel-btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #993556;}
+.pixel-btn:active{transform:translate(4px,4px);box-shadow:0 0 0 #993556;}
+.floaters{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;overflow:hidden;}
+.floater{position:absolute;animation:floatUp linear infinite;opacity:0;}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0deg);opacity:0;}10%{opacity:.9;}90%{opacity:.6;}100%{transform:translateY(-110vh) rotate(20deg);opacity:0;}}
+.p2-title{font-family:'Press Start 2P',monospace;font-size:.9rem;color:#993556;text-align:center;margin-bottom:.5rem;line-height:1.8;}
+.p2-sub{font-family:'Nunito',sans-serif;font-size:1rem;color:#b08090;text-align:center;margin-bottom:2rem;font-style:italic;}
+.restos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;max-width:800px;width:100%;position:relative;z-index:1;}
+.resto-card{background:#fff;border:3px solid #f4c0d1;padding:1.2rem 1rem;cursor:pointer;text-align:center;transition:all .15s;box-shadow:4px 4px 0 #f4c0d1;}
+.resto-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #d4537e;border-color:#d4537e;}
+.resto-card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #d4537e;}
+.resto-name{font-family:'Press Start 2P',monospace;font-size:.5rem;color:#993556;line-height:1.8;word-break:break-word;}
+.p3-scene{position:relative;z-index:1;text-align:center;width:100%;}
+.horse-track{width:100%;height:130px;position:relative;overflow:hidden;margin-bottom:1.5rem;}
+.pixel-horse{position:absolute;bottom:0;left:-130px;animation:horseRun 3.2s ease-in-out forwards;}
+@keyframes horseRun{0%{left:-130px;}42%{left:calc(50% - 55px);}58%{left:calc(50% - 55px);}100%{left:110%;}}
+.result-box{display:none;background:#fff;border:4px solid #d4537e;box-shadow:6px 6px 0 #f4c0d1;padding:2rem 2.5rem;max-width:480px;margin:0 auto;text-align:center;}
+.result-box.show{display:block;animation:popIn .5s cubic-bezier(.34,1.56,.64,1) forwards;}
+@keyframes popIn{from{transform:scale(.7);opacity:0;}to{transform:scale(1);opacity:1;}}
+.result-label{font-family:'Press Start 2P',monospace;font-size:.55rem;color:#b08090;letter-spacing:.1em;margin-bottom:.8rem;display:block;}
+.result-name{font-family:'Press Start 2P',monospace;font-size:1.1rem;color:#d4537e;text-shadow:3px 3px 0 #f4c0d1;margin-bottom:1.4rem;line-height:1.7;word-break:break-word;}
+.result-msg{font-family:'Nunito',sans-serif;font-size:1.05rem;color:#7a4555;line-height:1.8;}
+.result-date{font-family:'Press Start 2P',monospace;font-size:.6rem;color:#d4537e;margin-top:1.2rem;display:block;}
+canvas#fw{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:4;}
+</style>
+
+<canvas id="fw"></canvas>
+<div class="stars-bg" id="starsEl"></div>
+<div class="floaters" id="floatersEl"></div>
+
+<div class="page" id="p1">
+  <div class="p1-wrap">
+    <svg width="90" height="90" viewBox="0 0 18 18" style="display:block;margin:0 auto 1.4rem;image-rendering:pixelated;">
+      <rect x="1" y="13" width="16" height="5" fill="#f4c0d1"/>
+      <rect x="3" y="9" width="12" height="4" fill="#fbeaf0"/>
+      <rect x="5" y="7" width="8" height="2" fill="#d4537e"/>
+      <rect x="4" y="13" width="10" height="1" fill="#d4537e"/>
+      <rect x="7" y="4" width="2" height="3" fill="#fa9ec5"/>
+      <rect x="11" y="3" width="2" height="4" fill="#fa9ec5"/>
+      <rect x="6" y="3" width="2" height="1" fill="#ffd700"/>
+      <rect x="10" y="2" width="2" height="1" fill="#ffd700"/>
+      <rect x="1" y="16" width="2" height="2" fill="#ed93b1"/>
+      <rect x="15" y="16" width="2" height="2" fill="#ed93b1"/>
+      <rect x="8" y="15" width="2" height="2" fill="#ed93b1"/>
+    </svg>
+    <span class="p1-age">24</span>
+    <p class="p1-title">Joyeux anniversaire !</p>
+    <button class="pixel-btn" onclick="goP2()">Ta surprise &gt;&gt;</button>
+  </div>
+</div>
+
+<div class="page hidden" id="p2">
+  <p class="p2-title">Choisis ton resto !</p>
+  <p class="p2-sub">C'est toi qui decides, c'est ta soiree</p>
+  <div class="restos-grid" id="grid"></div>
+</div>
+
+<div class="page hidden" id="p3">
+  <div class="p3-scene">
+    <div class="horse-track" id="horseTrack"></div>
+    <div class="result-box" id="resultBox">
+      <span class="result-label">demain soir vous irez chez</span>
+      <div class="result-name" id="rName"></div>
+      <p class="result-msg">Toi et ta soeur pref irez diner la-bas histoire de feter tes 24 ans comme il se doit.</p>
+      <span class="result-date">jeudi 18 juin</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const restos=[
+  {name:"Le Pavillon",icon:"pavilion"},
+  {name:"Le KIMCHI Grill",icon:"kimchi"},
+  {name:"Le Mas des Oliviers",icon:"olive"},
+  {name:"La 500",icon:"car"},
+  {name:"The Jungle",icon:"jungle"},
+  {name:"La Cigale",icon:"cigale"},
+  {name:"La Canopee",icon:"tree"},
+];
+
+function svgIcon(t){
+  const m={
+    pavilion:'<svg viewBox="0 0 16 16" style="image-rendering:pixelated;width:52px;height:52px;display:block;margin:0 auto .7rem"><rect x="1" y="10" width="14" height="6" fill="#b5d4f4"/><rect x="3" y="6" width="10" height="4" fill="#85b7eb"/><rect x="5" y="2" width="6" height="4" fill="#378add"/><rect x="7" y="1" width="2" height="1" fill="#ffd700"/><rect x="6" y="10" width="4" height="6" fill="#6d9fc4"/><rect x="2" y="10" width="2" height="3" fill="#6d9fc4"/><rect x="12" y="10" width="2" height="3" fill="#6d9fc4"/></svg>',
+    kimchi:'<svg viewBox="0 0 16 16" style="image-rendering:pixelated;width:52px;height:52px;display:block;margin:0 auto .7rem"><rect x="3" y="8" width="10" height="7" fill="#f09595"/><rect x="5" y="6" width="6" height="3" fill="#e24b4a"/><rect x="4" y="11" width="8" height="1" fill="#f7c1c1"/><rect x="6" y="9" width="4" height="1" fill="#f7c1c1"/><rect x="6" y="3" width="2" height="3" fill="#97c459"/><rect x="9" y="4" width="2" height="2" fill="#97c459"/><rect x="5" y="5" width="1" height="1" fill="#ffd700"/></svg>',
+    olive:'<svg viewBox="0 0 16 16" style="image-rendering:pixelated;width:52px;height:52px;display:block;margin:0 auto .7rem"><rect x="7" y="2" width="2" height="6" fill="#639922"/><rect x="4" y="4" width="4" height="4" fill="#97c459"/><rect x="8" y="5" width="5" height="4" fill="#c0dd97"/><rect x="3" y="8" width="10" height="7" fill="#faeeda"/><rect x="5" y="10" width="3" height="2" fill="#ef9f27"/><rect x="9" y="10" width="3" height="2" fill="#ef9f27"/><rect x="2" y="14" width="12" height="1" fill="#ba7517"/></svg>',
+    car:'<svg viewBox="0 0 16 16" style="image-rendering:pixelated;width:52px;height:52px;display:block;margin:0 auto .7rem"><rect x="1" y="9" width="14" height="5" fill="#e24b4a"/><rect x="3" y="6" width="10" height="4" fill="#f09595"/><rect x="4" y="7" width="3" height="2" fill="#b5d4f4"/><rect x="9" y="7" width="3" height="2" fill="#b5d4f4"/><circle cx="4" cy="14" r="2" fill="#2c2c2a"/><circle cx="4" cy="14" r="1" fill="#888780"/><circle cx="12" cy="14" r="2" fill="#2c2c2a"/><circle cx="12" cy="14" r="1" fill="#888780"/><rect x="13" y="10" width="2" height="1" fill="#ffd700"/></svg>',
+    jungle:'<svg viewBox="0 0 16 16" style="image-rendering:pixelated;width:52px;height:52px;display:block;margin:0 auto .7rem"><rect x="6" y="9" width="4" height="7" fill="#639922"/><rect x="3" y="6" width="10" height="5" fill="#97c459"/><rect x="1" y="4" width="14" height="4" fill="#c0dd97"/><rect x="4" y="2" width="8" height="3" fill="#97c459"/><rect x="6" y="1" width="4" height="2" fill="#639922"/><rect x="2" y="10" width="3" height="6" fill="#97c459"/><rect x="11" y="10" width="3" height="6" fill="#97c459"/></svg>',
+    cigale:'<svg viewBox="0 0 16 16" style="image-rendering:pixelated;width:52px;height:52px;display:block;margin:0 auto .7rem"><rect x="4" y="5" width="8" height="8" fill="#f09595"/><rect x="3" y="7" width="2" height="4" fill="#f7c1c1"/><rect x="11" y="7" width="2" height="4" fill="#f7c1c1"/><rect x="6" y="4" width="2" height="2" fill="#e24b4a"/><rect x="8" y="4" width="2" height="2" fill="#e24b4a"/><rect x="5" y="6" width="1" height="1" fill="#2c2c2a"/><rect x="10" y="6" width="1" height="1" fill="#2c2c2a"/><rect x="6" y="12" width="4" height="2" fill="#e24b4a"/></svg>',
+    tree:'<svg viewBox="0 0 16 16" style="image-rendering:pixelated;width:52px;height:52px;display:block;margin:0 auto .7rem"><rect x="7" y="10" width="2" height="6" fill="#854f0b"/><rect x="4" y="7" width="8" height="5" fill="#639922"/><rect x="2" y="4" width="12" height="5" fill="#97c459"/><rect x="4" y="2" width="8" height="4" fill="#c0dd97"/><rect x="6" y="1" width="4" height="2" fill="#97c459"/><rect x="1" y="11" width="3" height="5" fill="#639922" opacity=".6"/><rect x="12" y="11" width="3" height="5" fill="#639922" opacity=".6"/></svg>',
+  };
+  return m[t]||'';
+}
+
+const starsEl=document.getElementById('starsEl');
+for(let i=0;i<30;i++){
+  const s=document.createElement('div');s.className='star';
+  s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-delay:${Math.random()*2}s;animation-duration:${1.5+Math.random()*2}s`;
+  starsEl.appendChild(s);
+}
+const floatersEl=document.getElementById('floatersEl');
+const shapes=[
+  '<svg width="14" height="14" viewBox="0 0 14 14" style="image-rendering:pixelated"><rect x="1" y="4" width="2" height="2" fill="#d4537e"/><rect x="3" y="2" width="2" height="2" fill="#d4537e"/><rect x="7" y="2" width="2" height="2" fill="#d4537e"/><rect x="9" y="4" width="2" height="2" fill="#d4537e"/><rect x="3" y="4" width="6" height="4" fill="#d4537e"/><rect x="2" y="6" width="10" height="4" fill="#d4537e"/><rect x="4" y="10" width="6" height="2" fill="#d4537e"/><rect x="6" y="12" width="2" height="2" fill="#d4537e"/></svg>',
+  '<svg width="12" height="12" viewBox="0 0 12 12" style="image-rendering:pixelated"><rect x="2" y="2" width="2" height="2" fill="#7f77dd"/><rect x="8" y="2" width="2" height="2" fill="#7f77dd"/><rect x="4" y="4" width="4" height="2" fill="#7f77dd"/><rect x="2" y="6" width="8" height="2" fill="#7f77dd"/><rect x="4" y="8" width="4" height="2" fill="#7f77dd"/></svg>',
+  '<svg width="10" height="10" viewBox="0 0 10 10" style="image-rendering:pixelated"><rect x="4" y="0" width="2" height="2" fill="#ffd700"/><rect x="0" y="4" width="2" height="2" fill="#ffd700"/><rect x="8" y="4" width="2" height="2" fill="#ffd700"/><rect x="4" y="8" width="2" height="2" fill="#ffd700"/><rect x="2" y="2" width="6" height="6" fill="#ffd700" opacity=".4"/></svg>'
+];
+for(let i=0;i<18;i++){
+  const f=document.createElement('div');f.className='floater';
+  f.innerHTML=shapes[i%shapes.length];
+  f.style.cssText=`left:${Math.random()*100}vw;bottom:-30px;animation-duration:${6+Math.random()*8}s;animation-delay:${Math.random()*6}s`;
+  floatersEl.appendChild(f);
+}
+
+const grid=document.getElementById('grid');
+restos.forEach(r=>{
+  const c=document.createElement('div');c.className='resto-card';
+  c.innerHTML=svgIcon(r.icon)+`<div class="resto-name">${r.name}</div>`;
+  c.onclick=()=>pickResto(r.name);
+  grid.appendChild(c);
+});
+
+function goP2(){
+  document.getElementById('p1').classList.add('hidden');
+  document.getElementById('p2').classList.remove('hidden');
+}
+
+function pickResto(name){
+  document.getElementById('p2').classList.add('hidden');
+  document.getElementById('p3').classList.remove('hidden');
+  document.getElementById('rName').textContent=name;
+  spawnHorse();
+}
+
+function spawnHorse(){
+  const track=document.getElementById('horseTrack');
+  track.innerHTML='';
+  const wrap=document.createElement('div');
+  wrap.className='pixel-horse';
+  wrap.innerHTML=`<svg width="110" height="90" viewBox="0 0 22 18" style="image-rendering:pixelated;">
+    <style>
+      .hb{animation:hbob .18s steps(1) infinite;}
+      .htail{animation:htail .22s steps(1) infinite alternate;}
+      .hlegs{animation:hlegs .18s steps(1) infinite;}
+      @keyframes hbob{0%{transform:translateY(0);}50%{transform:translateY(-1px);}}
+      @keyframes htail{0%{transform:rotate(-5deg);transform-origin:3px 7px;}100%{transform:rotate(10deg);transform-origin:3px 7px;}}
+      @keyframes hlegs{0%{transform:translateY(0);}50%{transform:translateY(1px);}}
+    </style>
+    <g class="hb">
+      <rect x="5" y="5" width="12" height="6" fill="#c8956c"/>
+      <rect x="4" y="6" width="2" height="4" fill="#c8956c"/>
+      <rect x="15" y="3" width="4" height="5" fill="#c8956c"/>
+      <rect x="17" y="2" width="3" height="4" fill="#c8956c"/>
+      <rect x="19" y="3" width="2" height="2" fill="#9a6040"/>
+      <rect x="20" y="2" width="1" height="1" fill="#2c2c2a"/>
+      <rect x="15" y="2" width="2" height="2" fill="#7a4a28"/>
+      <rect x="16" y="4" width="2" height="1" fill="#7a4a28"/>
+    </g>
+    <g class="htail">
+      <rect x="3" y="6" width="2" height="5" fill="#7a4a28"/>
+      <rect x="1" y="8" width="2" height="3" fill="#9a6a38"/>
+    </g>
+    <g class="hlegs">
+      <rect x="6" y="11" width="2" height="5" fill="#b8855c"/>
+      <rect x="6" y="16" width="3" height="1" fill="#2c2c2a"/>
+      <rect x="9" y="11" width="2" height="4" fill="#b8855c"/>
+      <rect x="9" y="15" width="3" height="1" fill="#2c2c2a"/>
+      <rect x="12" y="11" width="2" height="5" fill="#c8956c"/>
+      <rect x="12" y="16" width="3" height="1" fill="#2c2c2a"/>
+      <rect x="15" y="11" width="2" height="4" fill="#c8956c"/>
+      <rect x="15" y="15" width="3" height="1" fill="#2c2c2a"/>
+    </g>
+  </svg>`;
+  track.appendChild(wrap);
+  setTimeout(()=>{
+    track.innerHTML='';
+    document.getElementById('resultBox').classList.add('show');
+    startFW();
+  },3400);
+}
+
+function startFW(){
+  const cv=document.getElementById('fw');
+  const cx=cv.getContext('2d');
+  cv.width=window.innerWidth;cv.height=window.innerHeight;
+  const pts=[];
+  const cols=['#d4537e','#ffd700','#7f77dd','#97c459','#85b7eb','#f09595'];
+  function burst(x,y){
+    for(let i=0;i<48;i++){
+      const a=(Math.PI*2*i)/48+Math.random()*.3;
+      const sp=3+Math.random()*5;
+      pts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:cols[Math.floor(Math.random()*cols.length)],l:1,s:4+Math.random()*3});
+    }
+  }
+  for(let i=0;i<5;i++) setTimeout(()=>burst(cv.width*(.15+Math.random()*.7),cv.height*(.1+Math.random()*.5)),i*400);
+  let t=0;
+  function draw(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    for(let i=pts.length-1;i>=0;i--){
+      const p=pts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.09;p.vx*=.97;p.l-=.016;
+      if(p.l<=0){pts.splice(i,1);continue;}
+      cx.save();cx.globalAlpha=p.l;cx.fillStyle=p.c;
+      cx.fillRect(Math.round(p.x),Math.round(p.y),Math.ceil(p.s*p.l),Math.ceil(p.s*p.l));
+      cx.restore();
+    }
+    if(pts.length>0||t++<250) requestAnimationFrame(draw);
+    else cx.clearRect(0,0,cv.width,cv.height);
+  }
+  draw();
+}
+</script>
